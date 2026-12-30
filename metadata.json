@@ -1,0 +1,6 @@
+{
+  "name": "FileSure — Indian Company Search",
+  "description": "Search and filter 600 Indian company records by name, former name, or CIN with spelling-tolerant fuzzy matching, similar company discovery, and CSV export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
