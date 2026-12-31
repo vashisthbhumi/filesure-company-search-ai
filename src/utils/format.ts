@@ -55,30 +55,60 @@ export function getCompanyAgeYears(isoDate: string): number {
 export function getStatusTextClass(status: CompanyStatus): string {
   switch (status) {
     case 'Active':
-      return 'text-emerald-700';
+      return 'text-teal-700';
     case 'Amalgamated':
       return 'text-blue-700';
     case 'Under Liquidation':
-      return 'text-amber-700';
+      return 'text-purple-700';
     case 'Strike Off':
-      return 'text-red-700';
+      return 'text-rose-700';
     default:
       return 'text-slate-700';
+  }
+}
+
+export function getStatusBadgeClass(status: CompanyStatus): string {
+  switch (status) {
+    case 'Active':
+      return 'bg-teal-50 text-teal-800 ring-1 ring-inset ring-teal-600/20';
+    case 'Amalgamated':
+      return 'bg-blue-50 text-blue-800 ring-1 ring-inset ring-blue-600/20';
+    case 'Under Liquidation':
+      return 'bg-purple-50 text-purple-800 ring-1 ring-inset ring-purple-600/20';
+    case 'Strike Off':
+      return 'bg-rose-50 text-rose-800 ring-1 ring-inset ring-rose-600/20';
+    default:
+      return 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20';
   }
 }
 
 export function getStatusBarClass(status: CompanyStatus): string {
   switch (status) {
     case 'Active':
-      return 'bg-emerald-600';
+      return 'bg-gradient-to-r from-teal-500 to-emerald-500';
     case 'Amalgamated':
-      return 'bg-blue-600';
+      return 'bg-gradient-to-r from-blue-600 to-indigo-500';
     case 'Under Liquidation':
-      return 'bg-amber-600';
+      return 'bg-gradient-to-r from-purple-600 to-violet-500';
     case 'Strike Off':
-      return 'bg-red-600';
+      return 'bg-gradient-to-r from-rose-500 to-pink-600';
     default:
       return 'bg-slate-500';
+  }
+}
+
+export function getStatusDotClass(status: CompanyStatus): string {
+  switch (status) {
+    case 'Active':
+      return 'bg-teal-500';
+    case 'Amalgamated':
+      return 'bg-blue-500';
+    case 'Under Liquidation':
+      return 'bg-purple-500';
+    case 'Strike Off':
+      return 'bg-rose-500';
+    default:
+      return 'bg-slate-400';
   }
 }
 

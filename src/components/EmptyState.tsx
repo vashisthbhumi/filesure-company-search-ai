@@ -1,4 +1,4 @@
-import { SearchX, RotateCcw } from 'lucide-react';
+import { RotateCcw, SearchX } from 'lucide-react';
 
 interface EmptyStateProps {
   query: string;
@@ -37,12 +37,12 @@ export function EmptyState({
     .join(' · ');
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl px-6 py-12 sm:px-10 text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500">
-        <SearchX className="h-6 w-6" aria-hidden="true" />
+    <div className="animate-fade-up bg-gradient-to-br from-purple-50/50 via-white to-teal-50/50 border border-indigo-100 rounded-2xl px-6 py-12 sm:px-10 text-center shadow-xs">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 via-blue-600 to-teal-500 text-white shadow-md shadow-indigo-500/20">
+        <SearchX className="h-7 w-7" aria-hidden="true" />
       </div>
 
-      <h3 className="mt-4 text-lg font-semibold text-slate-900">
+      <h3 className="mt-5 text-lg font-semibold text-slate-900">
         {query
           ? `No matching companies found for "${query}"`
           : 'No companies match your selected filters'}
@@ -51,7 +51,7 @@ export function EmptyState({
       <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600 leading-relaxed">
         {hiddenByFiltersCount > 0 && hasFilters ? (
           <>
-            We found <strong className="font-semibold text-slate-900">{hiddenByFiltersCount}</strong>{' '}
+            We found <strong className="font-semibold text-indigo-700">{hiddenByFiltersCount}</strong>{' '}
             {hiddenByFiltersCount === 1 ? 'company' : 'companies'} matching your search, but your
             active filters ({filterSummary}) are hiding {hiddenByFiltersCount === 1 ? 'it' : 'them'}.
           </>
@@ -76,7 +76,7 @@ export function EmptyState({
               key={suggestion}
               type="button"
               onClick={() => onApplySuggestion(suggestion)}
-              className="rounded-md border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-800 hover:bg-blue-100 transition-colors cursor-pointer"
+              className="rounded-lg border border-purple-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-purple-700 hover:bg-purple-50 hover:border-purple-300 shadow-xs transition-all cursor-pointer"
             >
               {suggestion}
             </button>
@@ -89,7 +89,7 @@ export function EmptyState({
           <button
             type="button"
             onClick={onResetFilters}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-blue-700 px-4 text-sm font-medium text-white hover:bg-blue-800 transition-colors cursor-pointer"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 via-blue-600 to-teal-600 px-5 text-sm font-medium text-white shadow-sm hover:shadow-md hover:-translate-y-px transition-all cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>
@@ -103,13 +103,13 @@ export function EmptyState({
         <button
           type="button"
           onClick={onClearAll}
-          className="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
+          className="inline-flex h-10 items-center rounded-lg border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-indigo-300 hover:text-indigo-700 transition-colors cursor-pointer"
         >
           Clear search and browse all
         </button>
       </div>
 
-      <div className="mx-auto mt-8 max-w-2xl border-t border-slate-100 pt-6 text-left">
+      <div className="mx-auto mt-8 max-w-2xl border-t border-indigo-100/80 pt-6 text-left">
         <p className="text-xs font-semibold text-slate-500 mb-3 text-center">
           Helpful search tips
         </p>
@@ -127,7 +127,7 @@ export function EmptyState({
               key={sample.label}
               type="button"
               onClick={() => onApplySuggestion(sample.label)}
-              className="text-blue-700 hover:text-blue-900 hover:underline underline-offset-2 font-medium cursor-pointer"
+              className="text-indigo-700 hover:text-purple-700 hover:underline underline-offset-2 font-semibold cursor-pointer"
             >
               {sample.label}{' '}
               <span className="font-normal text-slate-500">({sample.description})</span>

@@ -1,10 +1,17 @@
 import {
   AlertCircle,
+  Building2,
   Check,
+  CheckCircle2,
   Download,
+  History,
+  LayoutGrid,
+  List,
+  MapPin,
   RotateCcw,
   Search,
   SlidersHorizontal,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -57,6 +64,7 @@ export default function App() {
   const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+  const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
 
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -160,7 +168,11 @@ export default function App() {
 
   // Switch default sort to relevance when user types a query
   const effectiveSortField: SortField =
-    query.trim() && sortField === 'relevance' ? 'relevance' : sortField === 'relevance' ? 'name' : sortField;
+    query.trim() && sortField === 'relevance'
+      ? 'relevance'
+      : sortField === 'relevance'
+        ? 'name'
+        : sortField;
 
   const sortedExactMatches = useMemo(() => {
     const list = [...searchResults.exactMatches];
@@ -324,8 +336,11 @@ export default function App() {
     return counts;
   }, [companies]);
 
+  const activePct =
+    datasetStats.total > 0 ? Math.round((datasetStats.active / datasetStats.total) * 100) : 0;
+
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col text-slate-900">
       <Header
         onDownloadCsv={handleDownloadCurrentCsv}
         downloadCount={exportableCompanies.length}
@@ -333,108 +348,162 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {/* Hero Search Band */}
+        {/* Vibrant Gradient Hero Search Band */}
         <section
           id="search"
           aria-labelledby="hero-heading"
-          className="border-b border-slate-200 bg-white"
+          className="relative overflow-hidden filesure-hero-bg text-white"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 sm:pb-10">
-            <div className="max-w-3xl">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 filesure-grid-pattern opacity-45"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:pt-16 sm:pb-28">
+            <div className="max-w-3xl animate-fade-up">
               <h1
                 id="hero-heading"
-                className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 leading-[1.15] [text-wrap:balance]"
+                className="text-3xl sm:text-4xl lg:text-[3rem] font-bold tracking-tight text-white leading-[1.12] [text-wrap:balance]"
               >
                 Indian Company Registry Search
               </h1>
-              <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              <p className="mt-3.5 text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-2xl">
                 Look up companies by current name, former name, or 21-character CIN. Spelling
                 mistakes are matched automatically, and similar companies appear separately.
               </p>
             </div>
 
-            {/* Dominant Search Input */}
-            <div className="mt-7 max-w-3xl">
+            {/* Modern Elevated Search Bar */}
+            <div className="mt-8 max-w-3xl animate-fade-up" style={{ animationDelay: '60ms' }}>
               <label htmlFor="company-search-input" className="sr-only">
                 Search by company name, former name, or company number
               </label>
-              <div className="relative flex items-center">
-                <Search
-                  className="pointer-events-none absolute left-4 h-5 w-5 text-slate-400"
-                  aria-hidden="true"
-                />
-                <input
-                  ref={searchInputRef}
-                  id="company-search-input"
-                  type="search"
-                  value={query}
-                  onChange={(e) => handleQueryChange(e.target.value)}
-                  placeholder="Search by name, old name, or CIN (e.g., Bluepeak, Everline Foods, 100411)"
-                  autoComplete="off"
-                  spellCheck={false}
-                  className="h-14 w-full rounded-xl border border-slate-300 bg-white pl-12 pr-24 text-base text-slate-900 placeholder:text-slate-400 shadow-xs transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                />
-                <div className="absolute right-3 flex items-center gap-1.5">
-                  {query ? (
-                    <button
-                      type="button"
-                      onClick={() => handleQueryChange('')}
-                      aria-label="Clear search query"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <kbd className="hidden sm:inline-flex items-center justify-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs text-slate-500">
-                      /
-                    </kbd>
-                  )}
+              <div className="group relative rounded-2xl p-[2px] bg-gradient-to-r from-purple-400/70 via-blue-400/70 to-teal-300/80 shadow-xl shadow-slate-950/25 focus-within:from-purple-300 focus-within:via-blue-300 focus-within:to-teal-200 transition-all">
+                <div className="relative flex items-center rounded-[14px] bg-white">
+                  <Search
+                    className="pointer-events-none absolute left-4 h-5 w-5 text-indigo-500"
+                    aria-hidden="true"
+                  />
+                  <input
+                    ref={searchInputRef}
+                    id="company-search-input"
+                    type="search"
+                    value={query}
+                    onChange={(e) => handleQueryChange(e.target.value)}
+                    placeholder="Search by name, old name, or CIN (e.g., Bluepeak, Everline Foods, 100411)"
+                    autoComplete="off"
+                    spellCheck={false}
+                    className="h-14 sm:h-15 w-full rounded-[14px] bg-white pl-12 pr-20 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                  />
+                  <div className="absolute right-3 flex items-center gap-1.5">
+                    {query ? (
+                      <button
+                        type="button"
+                        onClick={() => handleQueryChange('')}
+                        aria-label="Clear search query"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-indigo-50 hover:text-indigo-700 transition-colors cursor-pointer"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ) : (
+                      <kbd className="hidden sm:inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-500">
+                        /
+                      </kbd>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* Clean unboxed quick examples */}
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
-                <span>Try searching:</span>
+              {/* Clean quick examples */}
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-blue-100/85">
+                <span className="font-medium text-teal-200">Try searching:</span>
                 {QUICK_EXAMPLES.map((ex) => (
                   <button
                     key={ex.label}
                     type="button"
                     onClick={() => handleApplySuggestion(ex.label)}
-                    className="text-slate-700 hover:text-blue-700 hover:underline underline-offset-2 font-medium transition-colors cursor-pointer"
+                    className="text-white hover:text-teal-200 hover:underline underline-offset-4 font-medium transition-colors cursor-pointer"
                   >
                     {ex.label}{' '}
-                    <span className="font-normal text-slate-400">({ex.hint})</span>
+                    <span className="font-normal text-blue-200/80">({ex.hint})</span>
                   </button>
                 ))}
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* 4-column Summary KPI Strip (unboxed, hairline separated) */}
-            <div className="mt-9 pt-6 border-t border-slate-100 grid grid-cols-2 lg:grid-cols-4 gap-y-5 gap-x-6 sm:gap-x-10">
-              <div>
-                <p className="text-xs font-medium text-slate-500">Total Records</p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-                  {loading ? '—' : datasetStats.total}
-                </p>
+        {/* Colorful Overlapping Statistic Cards */}
+        <section
+          aria-label="Dataset summary statistics"
+          className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-14"
+        >
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {/* Total Records — Purple */}
+            <div className="group animate-fade-up rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 p-5 text-white shadow-lg shadow-purple-900/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-900/25 transition-all duration-200">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-purple-100">Total Records</p>
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                  <Building2 className="h-4 w-4 text-white" aria-hidden="true" />
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-medium text-slate-500">Active Companies</p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700 tabular-nums">
-                  {loading ? '—' : datasetStats.active}
-                </p>
+              <p className="mt-3 font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">
+                {loading ? '—' : datasetStats.total}
+              </p>
+              <p className="mt-1 text-xs text-purple-100/85">Verified CSV entries</p>
+            </div>
+
+            {/* Active Companies — Teal */}
+            <div
+              className="group animate-fade-up rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 p-5 text-white shadow-lg shadow-teal-900/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/25 transition-all duration-200"
+              style={{ animationDelay: '50ms' }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-teal-50">Active Companies</p>
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                  <CheckCircle2 className="h-4 w-4 text-white" aria-hidden="true" />
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-medium text-slate-500">With Former Name</p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-                  {loading ? '—' : datasetStats.renamed}
-                </p>
+              <p className="mt-3 font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">
+                {loading ? '—' : datasetStats.active}
+              </p>
+              <p className="mt-1 text-xs text-teal-50/90 tabular-nums">
+                {loading ? 'Calculating...' : `${activePct}% of all records`}
+              </p>
+            </div>
+
+            {/* With Former Name — Blue */}
+            <div
+              className="group animate-fade-up rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 p-5 text-white shadow-lg shadow-blue-900/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/25 transition-all duration-200"
+              style={{ animationDelay: '100ms' }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-blue-100">With Former Name</p>
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
+                  <History className="h-4 w-4 text-white" aria-hidden="true" />
+                </div>
               </div>
-              <div>
+              <p className="mt-3 font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums">
+                {loading ? '—' : datasetStats.renamed}
+              </p>
+              <p className="mt-1 text-xs text-blue-100/85">Searchable old names</p>
+            </div>
+
+            {/* States Covered — Crisp White with Gradient Icon */}
+            <div
+              className="group animate-fade-up rounded-2xl bg-white border border-indigo-100 p-5 text-slate-900 shadow-lg shadow-indigo-900/8 hover:-translate-y-1 hover:shadow-xl hover:border-indigo-200 transition-all duration-200"
+              style={{ animationDelay: '150ms' }}
+            >
+              <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-medium text-slate-500">States Covered</p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
-                  {loading ? '—' : datasetStats.states}
-                </p>
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 via-blue-600 to-teal-500 text-white shadow-xs">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </div>
               </div>
+              <p className="mt-3 font-mono text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-purple-700 via-blue-600 to-teal-600 bg-clip-text text-transparent tabular-nums">
+                {loading ? '—' : datasetStats.states}
+              </p>
+              <p className="mt-1 text-xs text-slate-500">Regions across India</p>
             </div>
           </div>
         </section>
@@ -450,33 +519,33 @@ export default function App() {
           {loadError && (
             <div
               role="alert"
-              className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-900"
+              className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-900 shadow-xs"
             >
               <div className="flex items-start gap-3">
-                <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
+                <AlertCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <p className="font-semibold">Unable to load company dataset</p>
-                  <p className="mt-0.5 text-red-800">{loadError}</p>
+                  <p className="mt-0.5 text-rose-800">{loadError}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={fetchDataset}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-red-700 px-4 text-sm font-medium text-white hover:bg-red-800 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-rose-700 px-4 text-sm font-medium text-white hover:bg-rose-800 transition-colors cursor-pointer whitespace-nowrap"
               >
                 Retry
               </button>
             </div>
           )}
 
-          {/* Filter & Status Toolbar */}
-          <div className="flex flex-col gap-4 mb-5">
-            {/* Row 1: Interactive Status Segmented Control */}
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          {/* Polished Filter & Status Toolbar */}
+          <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-4 sm:p-5 shadow-xs mb-6 space-y-4">
+            {/* Row 1: Interactive Status Segmented Control + Controls */}
+            <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
               <div
                 role="group"
                 aria-label="Filter by company status"
-                className="flex items-center gap-1 overflow-x-auto rounded-lg bg-slate-200/70 p-1 -mx-1 px-1 sm:mx-0 sm:px-1"
+                className="flex items-center gap-1 overflow-x-auto rounded-xl bg-slate-100/90 p-1"
               >
                 {STATUS_TABS.map((status) => {
                   const isActive = statusFilter === status;
@@ -487,17 +556,17 @@ export default function App() {
                       type="button"
                       onClick={() => setStatusFilter(status)}
                       aria-pressed={isActive}
-                      className={`inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
                         isActive
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-gradient-to-r from-purple-600 via-blue-600 to-teal-600 text-white shadow-sm'
+                          : 'text-slate-600 hover:bg-white/80 hover:text-indigo-700'
                       }`}
                     >
                       <span>{status}</span>
                       {!loading && (
                         <span
                           className={`font-mono text-[11px] tabular-nums ${
-                            isActive ? 'text-slate-500' : 'text-slate-400'
+                            isActive ? 'text-blue-100' : 'text-slate-400'
                           }`}
                         >
                           {count}
@@ -508,10 +577,10 @@ export default function App() {
                 })}
               </div>
 
-              {/* State & Sort Selects */}
+              {/* State, Sort, View Switcher & Reset */}
               <div className="flex flex-wrap items-center gap-2.5">
-                <div className="inline-flex items-center gap-2 text-xs text-slate-500 mr-1">
-                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 mr-0.5">
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
                   <span className="hidden sm:inline">Filter</span>
                 </div>
 
@@ -522,7 +591,7 @@ export default function App() {
                   id="state-filter"
                   value={stateFilter}
                   onChange={(e) => setStateFilter(e.target.value)}
-                  className="h-10 rounded-lg border border-slate-200 bg-white px-3 pr-8 text-sm text-slate-800 hover:border-slate-300 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                  className="h-10 rounded-lg border border-slate-200 bg-slate-50/70 px-3 pr-8 text-sm font-medium text-slate-800 hover:border-indigo-300 hover:bg-white focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer transition-colors"
                 >
                   <option value="All">All States ({availableStates.length})</option>
                   {availableStates.map((st) => (
@@ -539,7 +608,7 @@ export default function App() {
                   id="sort-select"
                   value={effectiveSortField}
                   onChange={(e) => handleSortChange(e.target.value as SortField)}
-                  className="h-10 rounded-lg border border-slate-200 bg-white px-3 pr-8 text-sm text-slate-800 hover:border-slate-300 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 cursor-pointer"
+                  className="h-10 rounded-lg border border-slate-200 bg-slate-50/70 px-3 pr-8 text-sm font-medium text-slate-800 hover:border-indigo-300 hover:bg-white focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer transition-colors"
                 >
                   {hasSearchQuery && <option value="relevance">Sort: Best match</option>}
                   <option value="name">Sort: Name</option>
@@ -549,11 +618,49 @@ export default function App() {
                   <option value="status">Sort: Status</option>
                 </select>
 
+                {/* Cards / Table View Toggle */}
+                <div
+                  role="group"
+                  aria-label="Results layout"
+                  className="inline-flex h-10 items-center rounded-lg bg-slate-100 p-1"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('cards')}
+                    aria-pressed={viewMode === 'cards'}
+                    aria-label="Card view"
+                    title="Card view"
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      viewMode === 'cards'
+                        ? 'bg-white text-indigo-700 shadow-xs'
+                        : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Cards</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('table')}
+                    aria-pressed={viewMode === 'table'}
+                    aria-label="Table view"
+                    title="Table view"
+                    className={`inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                      viewMode === 'table'
+                        ? 'bg-white text-indigo-700 shadow-xs'
+                        : 'text-slate-500 hover:text-slate-800'
+                    }`}
+                  >
+                    <List className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Table</span>
+                  </button>
+                </div>
+
                 {(hasActiveFilters || hasSearchQuery) && (
                   <button
                     type="button"
                     onClick={handleClearAll}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 hover:border-indigo-300 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Reset</span>
@@ -562,18 +669,20 @@ export default function App() {
               </div>
             </div>
 
-            {/* Row 2: Active Result Heading & Did-You-Mean Notice */}
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 pt-1">
+            {/* Row 2: Active Result Heading & Full CSV Link */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-slate-100 pt-3.5">
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                 <h2
                   id="directory-heading"
-                  className="text-base sm:text-lg font-semibold text-slate-900"
+                  className="text-base sm:text-lg font-bold text-slate-900"
                 >
                   {hasSearchQuery ? 'Matching Companies' : 'Company Directory'}
                 </h2>
                 {!loading && (
                   <p className="text-sm text-slate-600 tabular-nums">
-                    {sortedExactMatches.length}{' '}
+                    <strong className="font-semibold text-indigo-700">
+                      {sortedExactMatches.length}
+                    </strong>{' '}
                     {sortedExactMatches.length === 1 ? 'result' : 'results'}
                     {searchResults.similarMatches.length > 0 &&
                       ` · ${searchResults.similarMatches.length} similar`}
@@ -599,74 +708,69 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleDownloadAllCsv}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:text-blue-900 hover:underline underline-offset-2 transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-900 hover:underline underline-offset-4 transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download full CSV ({companies.length})</span>
                 </button>
               )}
             </div>
-
-            {/* Inline Did-you-mean suggestion banner */}
-            {!loading && hasSearchQuery && searchResults.didYouMean.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-sm text-slate-700">
-                <span>Did you mean:</span>
-                {searchResults.didYouMean.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => handleApplySuggestion(suggestion)}
-                    className="font-semibold text-blue-800 hover:underline underline-offset-2 cursor-pointer"
-                  >
-                    {suggestion}
-                  </button>
-                ))}
-                {searchResults.hiddenByFiltersCount > 0 && hasActiveFilters && (
-                  <>
-                    <span aria-hidden="true" className="text-slate-300 mx-1">
-                      ·
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleResetFilters}
-                      className="text-blue-800 hover:underline underline-offset-2 cursor-pointer"
-                    >
-                      {searchResults.hiddenByFiltersCount} more match in other states/statuses
-                    </button>
-                  </>
-                )}
-              </div>
-            )}
           </div>
 
-          {/* Loading Skeleton */}
-          {loading && (
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-              <div className="border-b border-slate-200 bg-slate-50 h-11 px-5 flex items-center gap-6">
-                <div className="h-3 w-32 rounded bg-slate-200 animate-pulse" />
-                <div className="h-3 w-28 rounded bg-slate-200 animate-pulse hidden md:block" />
-                <div className="h-3 w-20 rounded bg-slate-200 animate-pulse hidden md:block" />
-              </div>
-              <div className="divide-y divide-slate-100">
-                {Array.from({ length: 8 }).map((_, idx) => (
-                  <div
-                    key={idx}
-                    className="px-5 py-4 flex items-center justify-between gap-4"
+          {/* Inline Did-you-mean suggestion banner */}
+          {!loading && hasSearchQuery && searchResults.didYouMean.length > 0 && (
+            <div className="mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-purple-200 bg-gradient-to-r from-purple-50 via-blue-50 to-teal-50 px-4 py-3 text-sm text-slate-700 animate-fade-up">
+              <Sparkles className="h-4 w-4 text-purple-600 shrink-0" aria-hidden="true" />
+              <span>Did you mean:</span>
+              {searchResults.didYouMean.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  onClick={() => handleApplySuggestion(suggestion)}
+                  className="rounded-md bg-white px-2.5 py-0.5 font-semibold text-purple-700 ring-1 ring-inset ring-purple-200 hover:bg-purple-100 transition-colors cursor-pointer"
+                >
+                  {suggestion}
+                </button>
+              ))}
+              {searchResults.hiddenByFiltersCount > 0 && hasActiveFilters && (
+                <>
+                  <span aria-hidden="true" className="text-slate-300 mx-1">
+                    ·
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="font-medium text-indigo-700 hover:underline underline-offset-2 cursor-pointer"
                   >
-                    <div className="space-y-2 flex-1 max-w-sm">
-                      <div className="h-4 w-3/4 rounded bg-slate-200 animate-pulse" />
-                      <div className="h-3 w-1/2 rounded bg-slate-100 animate-pulse" />
-                    </div>
-                    <div className="hidden md:block h-3 w-36 rounded bg-slate-100 animate-pulse" />
-                    <div className="hidden md:block h-3 w-20 rounded bg-slate-100 animate-pulse" />
-                    <div className="h-3 w-24 rounded bg-slate-200 animate-pulse" />
-                  </div>
-                ))}
-              </div>
+                    {searchResults.hiddenByFiltersCount} more match in other states/statuses
+                  </button>
+                </>
+              )}
             </div>
           )}
 
-          {/* Primary Results Table */}
+          {/* Loading Skeleton matching cards */}
+          {loading && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {Array.from({ length: 9 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3"
+                >
+                  <div className="h-5 w-20 rounded-full bg-slate-200 animate-pulse" />
+                  <div className="h-4 w-4/5 rounded bg-slate-200 animate-pulse" />
+                  <div className="h-3 w-1/2 rounded bg-slate-100 animate-pulse" />
+                  <div className="h-7 w-40 rounded-lg bg-slate-100 animate-pulse" />
+                  <div className="pt-3 border-t border-slate-100 flex justify-between">
+                    <div className="h-3 w-24 rounded bg-slate-100 animate-pulse" />
+                    <div className="h-4 w-16 rounded bg-slate-200 animate-pulse" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Primary Results (Cards or Table) */}
           {!loading && !loadError && sortedExactMatches.length > 0 && (
             <CompanyTable
               items={paginatedItems}
@@ -681,20 +785,21 @@ export default function App() {
               onSelectCompany={setSelectedCompany}
               selectedCin={selectedCompany?.companyNumber ?? null}
               hasSearchQuery={hasSearchQuery}
+              viewMode={viewMode}
             />
           )}
 
-          {/* Typo Recovery Callout when 0 exact matches but close matches exist */}
+          {/* Typo Recovery Callout */}
           {!loading &&
             !loadError &&
             sortedExactMatches.length === 0 &&
             searchResults.similarMatches.length > 0 && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-5 py-4 text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="animate-fade-up rounded-2xl border border-purple-200 bg-gradient-to-r from-purple-50 via-blue-50/70 to-teal-50/60 px-5 py-4 text-sm text-slate-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs">
                 <div>
-                  <p className="font-semibold">
+                  <p className="font-semibold text-purple-950">
                     No exact match found for &ldquo;{query.trim()}&rdquo;
                   </p>
-                  <p className="mt-0.5 text-amber-900">
+                  <p className="mt-0.5 text-slate-700">
                     Showing {searchResults.similarMatches.length} close spelling and similar
                     companies below. Click any card to inspect full details.
                     {searchResults.hiddenByFiltersCount > 0 && hasActiveFilters
@@ -707,7 +812,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleResetFilters}
-                      className="inline-flex h-9 items-center rounded-lg bg-amber-800 px-3 text-xs font-medium text-white hover:bg-amber-900 transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex h-9 items-center rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 px-3.5 text-xs font-semibold text-white hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap"
                     >
                       Clear filters
                     </button>
@@ -715,7 +820,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleClearAll}
-                    className="inline-flex h-9 items-center rounded-lg border border-amber-300 bg-white px-3 text-xs font-medium text-amber-900 hover:bg-amber-100/70 transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex h-9 items-center rounded-lg border border-indigo-200 bg-white px-3.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Browse all
                   </button>
@@ -767,12 +872,15 @@ export default function App() {
         <section
           id="about"
           aria-labelledby="about-heading"
-          className="scroll-mt-20 border-t border-slate-200 bg-white"
+          className="scroll-mt-20 border-t border-slate-200/80 bg-white"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-              <div>
-                <h2 id="about-heading" className="text-base font-semibold text-slate-900">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50/50 to-white p-6 hover:shadow-md transition-shadow">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 text-white shadow-xs">
+                  <Building2 className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 id="about-heading" className="mt-4 text-base font-semibold text-slate-900">
                   About FileSure
                 </h2>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -781,8 +889,12 @@ export default function App() {
                   the source file in real time.
                 </p>
               </div>
-              <div>
-                <h3 className="text-base font-semibold text-slate-900">
+
+              <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/50 to-white p-6 hover:shadow-md transition-shadow">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white shadow-xs">
+                  <Search className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-slate-900">
                   Typo-tolerant Matching
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -791,8 +903,12 @@ export default function App() {
                   still locate the right entities.
                 </p>
               </div>
-              <div>
-                <h3 className="text-base font-semibold text-slate-900">
+
+              <div className="rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-50/50 to-white p-6 hover:shadow-md transition-shadow">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-xs">
+                  <Sparkles className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-slate-900">
                   Separate Similar Discovery
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -806,27 +922,34 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-500">
+      <footer className="relative bg-slate-950 text-slate-300">
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full bg-gradient-to-r from-purple-500 via-blue-500 to-teal-400"
+        />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
           <p>
-            <strong className="font-semibold text-slate-700">FileSure</strong> · Indian Company
-            Search Directory
+            <strong className="font-display font-bold bg-gradient-to-r from-purple-300 via-blue-300 to-teal-300 bg-clip-text text-transparent">
+              FileSure
+            </strong>{' '}
+            <span className="text-slate-500 mx-1.5">·</span>
+            <span className="text-slate-400">Indian Company Search Directory</span>
           </p>
-          <div className="flex flex-wrap items-center gap-5">
-            <a href="#search" className="hover:text-slate-900 transition-colors">
+          <div className="flex flex-wrap items-center gap-5 text-slate-400">
+            <a href="#search" className="hover:text-white transition-colors">
               Search
             </a>
-            <a href="#directory" className="hover:text-slate-900 transition-colors">
+            <a href="#directory" className="hover:text-white transition-colors">
               Directory
             </a>
-            <a href="#overview" className="hover:text-slate-900 transition-colors">
+            <a href="#overview" className="hover:text-white transition-colors">
               Overview
             </a>
             {companies.length > 0 && (
               <button
                 type="button"
                 onClick={handleDownloadAllCsv}
-                className="hover:text-slate-900 transition-colors cursor-pointer"
+                className="text-teal-300 hover:text-teal-200 transition-colors cursor-pointer"
               >
                 Export CSV
               </button>
@@ -850,9 +973,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-lg bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg"
+          className="animate-toast-in fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-950 px-4 py-3 text-sm font-medium text-white shadow-xl shadow-indigo-950/30 ring-1 ring-white/10"
         >
-          <Check className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
+          <Check className="h-4 w-4 text-teal-300 shrink-0" aria-hidden="true" />
           <span>{toastMessage}</span>
         </div>
       )}
